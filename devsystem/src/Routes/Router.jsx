@@ -1,13 +1,11 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import Login from "../Pages/Login";
-import Sobre from "../Pages/Sobre";
-import Navbar from "../Components/Navbar";
-import HomeLogado from "../Pages/HomeLogado";
-import Pessoas from "../Pages/Pessoas";
+import { useAuth } from "../Context/AuthContext.jsx";
+import {Login, Sobre, HomeLogado, Pessoas} from "../Pages"
+import {RouterLogic, Navbar} from "../Components"
 
 export default function Router() {
 
-  const logado = sessionStorage.getItem("logado");
+  const {logado} = useAuth();
 
   return (
     <BrowserRouter>
@@ -16,42 +14,42 @@ export default function Router() {
         <Routes>
            <Route 
             path="/" 
-            element={
-              sessionStorage.getItem("logado") === "true"
-              ? <Navigate to="/homeLogado" />
-              : <Login />
+            element= {
+              logado
+                ? <Navigate to="/homeLogado" />
+                : <Login />
             } 
           />
 
-           <Route 
-            path="/sobre" 
-            element={
-              sessionStorage.getItem("logado") === "true"
-              ? <Sobre />
-              : <Navigate to="/" />
-            } 
-          />
+           <Route path="/sobre" element={<Sobre />} />
 
-           <Route 
+           <Route element={RouterLogic}>
+            <Route path="/homeLogado" element={<HomeLogado />} />
+            <Route path="/pessoas" element={<Pessoas />} />
+          </Route>  
+      
+
+          
+          {/* 
+          <Route 
             path="/homeLogado" 
-            element={
-              sessionStorage.getItem("logado") === "true"
-              ? <HomeLogado />
-              : <Navigate to="/" />
+            element= {
+              <RouterLogic>
+                  <HomeLogado />
+              </RouterLogic>
             } 
           />
 
           <Route
             path="/pessoas"
             element={
-              sessionStorage.getItem("logado") === "true" 
-              ? <Pessoas /> 
-              : <Navigate to="/" replace /> 
+              <RouterLogic>
+                <Pessoas />
+              </RouterLogic>
             }
-          />
+          />*/}
 
           // Rota para redirecionar qualquer rota não encontrada para a página de login
-
           <Route path="*" element={<Navigate to="/" replace />} />
            
         </Routes>

@@ -1,4 +1,3 @@
-import React from 'react'
 import "../Style/Pessoas.scss"
 import axios from 'axios'
 import { useState, useEffect } from 'react'
