@@ -1,10 +1,10 @@
-import { StrictMode } from 'react'
+import { AuthProvider } from './Context/AuthContext.jsx'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
 import "./Style/Global.scss"
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  <AuthProvider>
     <App />
-  </StrictMode>,
+  </AuthProvider>
 )
